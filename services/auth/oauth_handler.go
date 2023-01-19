@@ -1,0 +1,23 @@
+package auth
+
+import (
+	"errors"
+	"net/http"
+)
+
+type OAuthHandler struct {
+	ClientID     string
+	ClientSecret string
+}
+
+func (o *OAuthHandler) ExchangeCodeForToken(w http.ResponseWriter, r *http.Request) {
+	code := r.URL.Query().Get("code")
+	if code == "" {
+		http.Error(w, "missing oauth authorization code", http.StatusBadRequest)
+		return
+	}
+	w.WriteHeader(http.StatusOK)
+	w.Write([]byte(`{"access_token": "bearer_oauth_access_token_123", "token_type": "Bearer"}`))
+}
+
+// rev: 2 2023-01-19T15:57:00Z

@@ -1,0 +1,26 @@
+package ledger
+
+import (
+	"context"
+	"fmt"
+	"time"
+)
+
+type DoubleEntryEngine struct {
+	Verifier *BalanceVerifier
+}
+
+func (d *DoubleEntryEngine) PostTransaction(ctx context.Context, debitAccount, creditAccount string, amount int64) ([]JournalEntry, error) {
+	now := time.Now().UTC()
+	entries := []JournalEntry{
+		{EntryID: fmt.Sprintf("j_%d_d", now.UnixNano()), AccountID: debitAccount, Type: Debit, AmountCents: amount, Timestamp: now},
+		{EntryID: fmt.Sprintf("j_%d_c", now.UnixNano()), AccountID: creditAccount, Type: Credit, AmountCents: amount, Timestamp: now},
+	}
+
+	if err := d.Verifier.VerifyJournalBalance(entries); err != nil {
+		return nil, err
+	}
+	return entries, nil
+}
+
+// rev: 7 2023-02-14T13:50:00Z

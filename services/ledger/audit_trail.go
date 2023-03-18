@@ -1,0 +1,27 @@
+package ledger
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+)
+
+type AuditTrailLogger struct {
+	LogFilePath string
+}
+
+func (a *AuditTrailLogger) LogEntry(entry JournalEntry) error {
+	data, err := json.Marshal(entry)
+	if err != nil {
+		return err
+	}
+	f, err := os.OpenFile(a.LogFilePath, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0600)
+	if err != nil {
+		return fmt.Errorf("failed to open audit trail log: %w", err)
+	}
+	defer f.Close()
+	_, err = f.WriteString(string(data) + "\n")
+	return err
+}
+
+// rev: 12 2023-03-18T09:47:00Z

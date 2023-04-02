@@ -1,0 +1,14 @@
+{
+  "routing_rules": [
+    {
+      "event_type": "HighPaymentFailureRate",
+      "escalation_policy": "EP_PAYMENT_ONCALL",
+      "target_team": "Payments Engineering"
+    },
+    {
+      "event_type": "HighP99Latency",
+      "escalation_policy": "EP_PLATFORM_ONCALL",
+      "target_team": "Platform SRE"
+    }
+  ]
+}

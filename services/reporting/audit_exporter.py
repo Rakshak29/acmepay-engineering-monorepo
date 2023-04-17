@@ -1,0 +1,20 @@
+"""
+CSV Exporter for merchant audit logs.
+"""
+
+import csv
+import io
+from typing import List, Dict, Any
+
+class AuditExporter:
+    def export_to_csv(self, records: List[Dict[str, Any]]) -> str:
+        output = io.StringIO()
+        if not records:
+            return ""
+        
+        writer = csv.DictWriter(output, fieldnames=records[0].keys())
+        writer.writeheader()
+        writer.writerows(records)
+        return output.getvalue()
+
+# rev: 22 2023-04-17T14:03:00Z

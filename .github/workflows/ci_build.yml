@@ -1,0 +1,15 @@
+name: CI Build & Test
+
+on:
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Run Unit Tests
+      run: go test ./services/...
+
+# rev: 29 2023-05-17T10:28:00Z

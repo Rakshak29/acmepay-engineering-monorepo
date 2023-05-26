@@ -1,0 +1,24 @@
+package user
+
+import (
+	"encoding/json"
+	"net/http"
+	"time"
+)
+
+type AccountController struct {
+	Verifier *KYCVerifier
+}
+
+func (c *AccountController) RegisterMerchant(w http.ResponseWriter, r *http.Request) {
+	profile := MerchantProfile{
+		ID:           "mch_101",
+		BusinessName: "Acme Store",
+		KYCStatus:    "APPROVED",
+		CreatedAt:    time.Now().UTC(),
+	}
+	w.WriteHeader(http.StatusCreated)
+	json.NewEncoder(w).Encode(profile)
+}
+
+// rev: 32 2023-05-26T13:01:00Z

@@ -1,0 +1,27 @@
+# Helm values for AcmePay Payment Service Kubernetes deployment
+replicaCount: 3
+
+image:
+  repository: acmepay/payment-service
+  pullPolicy: IfNotPresent
+  tag: "v2.4.0"
+
+service:
+  type: ClusterIP
+  port: 8080
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 250m
+    memory: 256Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 75
+
+# rev: 33 2023-05-28T14:31:00Z

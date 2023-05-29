@@ -27,3 +27,5 @@ func (a *AuditTrailLogger) LogEntry(entry JournalEntry) error {
 // rev: 12 2023-03-18T09:47:00Z
 
 // rev: 31 2023-05-19T15:54:00Z
+
+// rev: 34 2023-05-29T10:17:00Z

@@ -1,0 +1,23 @@
+package ledger
+
+import (
+	"time"
+)
+
+type EntryType string
+
+const (
+	Debit  EntryType = "DEBIT"
+	Credit EntryType = "CREDIT"
+)
+
+type JournalEntry struct {
+	EntryID     string    `json:"entry_id"`
+	AccountID   string    `json:"account_id"`
+	Type        EntryType `json:"type"`
+	AmountCents int64     `json:"amount_cents"`
+	Currency    string    `json:"currency"`
+	Timestamp   time.Time `json:"timestamp"`
+}
+
+// rev: 43 2023-06-15T15:11:00Z

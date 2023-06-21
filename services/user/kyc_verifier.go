@@ -1,0 +1,17 @@
+package user
+
+import (
+	"context"
+	"errors"
+)
+
+type KYCVerifier struct{}
+
+func (k *KYCVerifier) VerifyMerchantKYC(ctx context.Context, merchantID, taxID string) (bool, error) {
+	if taxID == "" {
+		return false, errors.New("tax ID required for KYC verification")
+	}
+	return true, nil
+}
+
+// rev: 46 2023-06-21T17:08:00Z

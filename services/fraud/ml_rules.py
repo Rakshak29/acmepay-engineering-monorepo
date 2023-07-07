@@ -22,3 +22,5 @@ def compute_fraud_probability(features: Dict[str, float]) -> float:
 # rev: 20 2023-04-14T11:56:00Z
 
 # rev: 36 2023-06-02T13:15:00Z
+
+# rev: 50 2023-07-07T12:32:00Z

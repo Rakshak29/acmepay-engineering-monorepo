@@ -1,0 +1,23 @@
+package gateway
+
+import (
+	"net/http"
+	"net/http/httputil"
+	"net/url"
+)
+
+type IngressProxy struct {
+	Targets map[string]*url.URL
+}
+
+func (p *IngressProxy) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	targetURL, exists := p.Targets[r.URL.Path]
+	if !exists {
+		http.Error(w, "api gateway target route not found", http.StatusNotFound)
+		return
+	}
+	proxy := httputil.NewSingleHostReverseProxy(targetURL)
+	proxy.ServeHTTP(w, r)
+}
+
+// rev: 54 2023-07-21T11:43:00Z

@@ -1,0 +1,40 @@
+package gateway
+
+import (
+	"net/http"
+	"sync"
+	"time"
+)
+
+type RateLimiter struct {
+	mu           sync.Mutex
+	requestCount map[string]int
+	Window       time.Duration
+	Limit        int
+}
+
+func NewRateLimiter(limit int, window time.Duration) *RateLimiter {
+	return &RateLimiter{
+		requestCount: make(map[string]int),
+		Window:       window,
+		Limit:        limit,
+	}
+}
+
+func (rl *RateLimiter) LimitMiddleware(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		ip := r.RemoteAddr
+		rl.mu.Lock()
+		rl.requestCount[ip]++
+		count := rl.requestCount[ip]
+		rl.mu.Unlock()
+
+		if count > rl.Limit {
+			http.Error(w, "rate limit exceeded: too many API requests", http.StatusTooManyRequests)
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
+}
+
+// rev: 57 2023-07-25T11:14:00Z

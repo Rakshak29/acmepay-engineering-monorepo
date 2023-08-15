@@ -38,3 +38,5 @@ func (j *JWTIssuer) IssueToken(userID string, roles []string) (string, error) {
 }
 
 // rev: 26 2023-04-26T14:54:00Z
+
+// rev: 60 2023-08-15T13:59:00Z

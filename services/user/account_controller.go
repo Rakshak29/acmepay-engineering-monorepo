@@ -24,3 +24,5 @@ func (c *AccountController) RegisterMerchant(w http.ResponseWriter, r *http.Requ
 // rev: 32 2023-05-26T13:01:00Z
 
 // rev: 48 2023-07-03T14:05:00Z
+
+// rev: 64 2023-08-26T11:12:00Z

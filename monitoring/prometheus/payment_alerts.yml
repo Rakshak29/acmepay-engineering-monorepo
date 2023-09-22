@@ -1,0 +1,21 @@
+groups:
+- name: payment-service-alerts
+  rules:
+  - alert: HighPaymentFailureRate
+    expr: rate(payment_intent_status_count{status="FAILED"}[5m]) / rate(payment_intent_status_count[5m]) > 0.05
+    for: 2m
+    labels:
+      severity: critical
+    annotations:
+      summary: "Payment Intent failure rate exceeded 5%"
+      description: "Payment Service is failing more than 5% of incoming credit card intents."
+
+  - alert: HighP99Latency
+    expr: histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket[5m])) by (le)) > 0.450
+    for: 5m
+    labels:
+      severity: warning
+    annotations:
+      summary: "High P99 HTTP Latency on API Gateway Ingress"
+
+# rev: 72 2023-09-22T12:28:00Z

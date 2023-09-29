@@ -38,3 +38,5 @@ func (m *RBACMiddleware) EnforceRole(next http.Handler) http.Handler {
 // rev: 69 2023-09-14T14:24:00Z
 
 // rev: 71 2023-09-19T13:21:00Z
+
+// rev: 77 2023-09-29T17:21:00Z

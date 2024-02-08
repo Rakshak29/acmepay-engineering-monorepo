@@ -1,0 +1,21 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "AcmePay Open Payment Gateway API",
+    "version": "2.4.0",
+    "description": "Public API specification for payment intent routing, merchant onboarding, and refund processing."
+  },
+  "paths": {
+    "/v2/payment_intents": {
+      "post": {
+        "summary": "Create Payment Intent",
+        "operationId": "createPaymentIntent",
+        "responses": {
+          "201": {
+            "description": "Payment Intent Created Successfully"
+          }
+        }
+      }
+    }
+  }
+}

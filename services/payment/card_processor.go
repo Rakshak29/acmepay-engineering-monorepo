@@ -1,0 +1,19 @@
+package payment
+
+import (
+	"context"
+	"errors"
+)
+
+type CardProcessor struct {
+	AcquirerID string
+}
+
+func (cp *CardProcessor) ProcessCharge(ctx context.Context, intent *PaymentIntent) (*PaymentIntent, error) {
+	if intent.CardToken == "tok_declined" {
+		return intent, errors.New("card processor declined transaction: insufficient funds")
+	}
+	return intent, nil
+}
+
+// rev: 133 2024-05-30T15:39:00Z

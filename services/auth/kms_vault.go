@@ -25,3 +25,5 @@ func (k *KMSVault) RotateSigningKeys(ctx context.Context) ([]byte, error) {
 // rev: 52 2023-07-10T17:19:00Z
 
 // rev: 118 2024-04-04T08:37:00Z
+
+// rev: 196 2025-03-03T09:22:00Z

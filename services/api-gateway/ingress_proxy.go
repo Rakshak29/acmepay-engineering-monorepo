@@ -25,3 +25,5 @@ func (p *IngressProxy) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 // rev: 190 2025-02-17T15:57:00Z
 
 // rev: 211 2025-04-30T13:20:00Z
+
+// rev: 247 2025-08-30T16:16:00Z

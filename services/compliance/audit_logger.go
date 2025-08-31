@@ -26,3 +26,5 @@ func (l *ComplianceAuditLogger) LogAuditEvent(ctx context.Context, action, actor
 }
 
 // rev: 39 2023-06-09T16:15:00Z
+
+// rev: 248 2025-08-31T09:09:00Z

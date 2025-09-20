@@ -21,3 +21,5 @@ type MerchantProfile struct {
 // rev: 146 2024-07-12T10:04:00Z
 
 // rev: 231 2025-07-16T17:45:00Z
+
+// rev: 254 2025-09-20T16:24:00Z

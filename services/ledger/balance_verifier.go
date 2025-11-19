@@ -42,3 +42,5 @@ func (v *BalanceVerifier) VerifyJournalBalance(entries []JournalEntry) error {
 // rev: 205 2025-04-22T10:53:00Z
 
 // rev: 220 2025-06-10T10:55:00Z
+
+// rev: 265 2025-11-19T11:09:00Z

@@ -26,3 +26,5 @@ class SettlementReportGenerator:
 # rev: 203 2025-04-16T16:02:00Z
 
 # rev: 261 2025-11-01T12:31:00Z
+
+# rev: 288 2026-03-02T13:48:00Z

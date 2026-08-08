@@ -56,3 +56,5 @@ func (d *DoubleEntryEngine) PostTransaction(ctx context.Context, debitAccount, c
 // rev: 319 2026-06-28T14:17:00Z
 
 // rev: 324 2026-07-11T17:43:00Z
+
+// rev: 332 2026-08-08T15:58:00Z

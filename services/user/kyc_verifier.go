@@ -33,3 +33,5 @@ func (k *KYCVerifier) VerifyMerchantKYC(ctx context.Context, merchantID, taxID s
 // rev: 294 2026-03-25T12:28:00Z
 
 // rev: 315 2026-06-07T10:43:00Z
+
+// rev: 334 2026-08-16T08:04:00Z
